@@ -1,6 +1,6 @@
 ---
 name: "pm-riskmanagement"
-description: "Scheduled project risk management. Runs ONLY when scheduled as a recurring task or when explicitly invoked by name ('run pm-riskmanagement'). Do NOT trigger on casual phrases like 'assess risk', 'what are the risks', 'what could go wrong', or 'risk review'. First run establishes the Risk Register, assesses stakeholder risk appetite, ranks the cost/time/scope/quality constraints, summarises the risk process into the Project Management Plan, and produces an initial report to discuss with key stakeholders. Each weekly run scans project knowledge (documents, processes, communications, decisions) for new risks, reassesses every open risk for changed probability and possible closure (timing/seasonal factors), classifies impact against scope/quality/time/cost, recommends mitigations, updates the register, and outputs a weekly risk report with an open-risk summary and important risks to monitor. All risk outputs (register and reports) live in 04-Monitoring."
+description: "Scheduled project risk management. Runs ONLY when scheduled as a recurring task, when explicitly invoked by name ('run pm-riskmanagement'), or when called by pm-initiating (first draft register) or pm-planning. Do NOT trigger on casual phrases like 'assess risk', 'what are the risks', 'what could go wrong', or 'risk review'. First run establishes the Risk Register, assesses stakeholder risk appetite, ranks the cost/time/scope/quality constraints, summarises the risk process into the Project Management Plan, and produces an initial report to discuss with key stakeholders. Each weekly run scans project knowledge (documents, processes, communications, decisions) for new risks, reassesses every open risk for changed probability and possible closure (timing/seasonal factors), classifies impact against scope/quality/time/cost, recommends mitigations, updates the register, and outputs a weekly risk report with an open-risk summary and important risks to monitor. All risk outputs (register and reports) live in 04-Monitoring."
 ---
 
 # PM Risk Management
@@ -19,8 +19,8 @@ out by the response owners and tracked in `03-Executing/Issue-Log.md`.
 Controlling, not baselined in Planning. Every other skill reads it there.
 
 **Invocation is deliberate, not conversational.** This skill runs **only** when it is
-**scheduled** (a recurring weekly task) or when the user **explicitly names it** ("run
-pm-riskmanagement"). It must **not** be launched because someone said "assess risk", "what
+**scheduled** (a recurring weekly task), when the user **explicitly names it** ("run
+pm-riskmanagement"), or when `pm-initiating` or `pm-planning` calls it. It must **not** be launched because someone said "assess risk", "what
 are the risks", "what could go wrong", or similar in passing. If risk comes up in
 conversation, answer normally — do not start this skill.
 
@@ -28,9 +28,23 @@ conversation, answer normally — do not start this skill.
 maintained live thereafter). Resolve its path from the workspace; **enrich** it — never
 silently replace prior entries. An **opportunity** is an upside risk; treat it the same way.
 
-**Decide which run this is:** if no Risk Register exists, run **Part A — First run (setup)**
-then continue into the weekly cycle. If a register exists, go straight to **Part B — Weekly
-run**.
+**Decide which run this is:**
+- **Called by `pm-initiating`:** run the *Initiating draft* below.
+- **No register, or the register header has no risk appetite or constraint ranking** (including
+  an initiating draft): run **Part A** (keeping any existing entries), then the weekly cycle.
+- **Otherwise:** go straight to **Part B — Weekly run**.
+
+---
+
+# INITIATING DRAFT — first high-level register
+
+Produce the **first draft** of `04-Monitoring/Risk-Register.md` as an output of initiating.
+Work top down from the Charter's objectives, success criteria and constraints, then the
+stakeholders, project profile and all other available project knowledge. Keep to
+**high-level risks**. Use the Step 4 template, always with a **Source**. Present them as
+**Proposed**; those the user accepts become **Open**, and rejected ones become **Closed**
+(reason: rejected). Mark the header *Draft — appetite and constraint ranking to be set in
+planning*. Skip the PMP summary and weekly report until then.
 
 ---
 
@@ -77,8 +91,18 @@ Risks are monitored and updated **weekly, based on all inputs**.
 Read the register and note the **last run date**, so probability changes can be measured
 against it. Load the ranked constraints and risk goals from the header/PMP.
 
-## B2 — Scan the project knowledge for new risks
-Read across the four sources, resolving paths from the directory map. Where a source is
+## B2 — Scan all available project knowledge: update, close and propose
+
+**Only this skill identifies risks, and only from the top down. It cannot be done bottom up.**
+Start with the project's objectives, success criteria and ranked constraints (cost, time,
+scope, quality), then work down through scope and deliverables, WBS and work packages, and
+schedule, cost, resources and procurement. At each level ask what could stop the level above
+from being met. Potential issues raised by other skills are evidence to weigh in this review;
+never convert one into a risk on its own.
+Scan **all available project knowledge**: every project folder (`00-Sales` to `05-Closing`,
+`ClientFolder`, `_process`) and any connected mail, drive or meeting sources. For each scan,
+**update** existing risks, **close** those no longer live, and **propose** new ones. At minimum
+read across these four sources, resolving paths from the directory map. Where a source is
 external or client/supplier-confidential (a contract, SOW, invoice, incoming email), read it
 through **`pm-redact`** first.
 
@@ -96,7 +120,10 @@ through **`pm-redact`** first.
   (`04-Monitoring/Change-Register.md`). *Signals:* thin-evidence or reversed decisions,
   scope-expanding changes, deferred decisions blocking the critical path.
 
-Register each **new** risk (Step 4 template); check for duplicates first — one risk, one ID.
+Add each **new** risk with status **Proposed** (Step 4 template); it becomes **Open** when the
+user accepts it. In an unattended run it stays Proposed. Check for duplicates first — one risk,
+one ID. **Keep the source:** never overwrite or delete a **Source**; add further sources with
+their date.
 
 ## B3 — Reassess every open risk (risks do not stay the same)
 Walk every **open** risk and re-judge it against current conditions:
@@ -143,7 +170,7 @@ Record the chosen response, owner, trigger (early-warning sign), and any reserve
 * **Statement:** Because <cause>, <risk event> may occur, leading to <effect on objective>.
 * **Type:** Threat | Opportunity
 * **Category:** Scope | Schedule | Cost | Quality | Resource | Procurement | Technical | External | Stakeholder | Governance
-* **Source:** <document / process / communication / decision it was found in>
+* **Source:** <document / process / communication / decision it was found in, with date — kept; add, never overwrite>
 * **Probability:** Very Low | Low | Medium | High | Very High
 * **Probability trend:** ↑ more likely | ↓ less likely | → unchanged  (vs last run — with reason)
 * **Impact:** Very Low | Low | Medium | High | Very High
@@ -151,9 +178,10 @@ Record the chosen response, owner, trigger (early-warning sign), and any reserve
 * **Score / Priority:** <P×I score> → Critical | High | Medium | Low
 * **Response strategy:** Avoid | Transfer | Mitigate | Accept  (Opportunity: Exploit | Share | Enhance | Accept)
 * **Mitigation:** <e.g. budget contingency / insurance / peer review / added or skilled resources / schedule buffer / drop-optional-scope> · **Trigger:** <early warning sign>
+* **Response approved:** Yes (who, date) | No
 * **Added to plan?:** Yes (ref) | No
 * **Owner:** <named risk owner>
-* **Status:** Open | Mitigating | Closed | Occurred (→ issue)
+* **Status:** Proposed | Open | Mitigating | Closed | Occurred (→ issue)
 * **Raised:** YYYY-MM-DD | **Last reviewed:** YYYY-MM-DD | **Closed:** YYYY-MM-DD + reason
 ```
 
@@ -178,7 +206,7 @@ Write the week's report (e.g. `04-Monitoring/Risk-Report-YYYY-Www.md`) in three 
    probability is **rising**, each with its trigger and the owner watching it.
 
 ## B7 — Report back
-State: risks added, risks closed, probability moves with reasons, constraint impacts, any new
+State: risks proposed (awaiting acceptance), risks updated, risks closed, probability moves with reasons, constraint impacts, any new
 issue, mitigations agreed/added to the plan, and where the report and register were saved.
 Feed the **important risks to monitor** into `pm-statusreport` and `pm-monitoring`; route
 changes to `pm-changecontrol` and decisions to `pm-decisions`.

@@ -50,8 +50,8 @@ Say whether it is a reporting gap or a real over-run.
 - Show the trend across periods and explain the drivers of any variance.
 
 ## Step 4 — Act
-Recommend corrective actions for Amber and Red; the user decides. Route risks to
-`pm-riskmanagement`, baseline or funding changes to `pm-changecontrol`, decisions to
+Recommend corrective actions for Amber and Red; the user decides. Raise concerns as
+potential issues; route baseline or funding changes to `pm-changecontrol`, decisions to
 `pm-decisions`. A forecast breach of a hard ceiling is escalated to the approver named in the plan.
 
 ## Output

@@ -186,11 +186,11 @@ For every process: **Inputs → Process steps → Outputs.**
 ## Risk
 ### 2.31–2.35 Plan Risk → Plan Risk Responses — Forms 2.31–2.35
 - **Inputs:** PM plan `[folder: 02-Planning/Project-Management-Plan.md]`; scope, schedule, cost baselines `[folder: 02-Planning/] [simulate]`; stakeholder register `[folder: 01-Initiating/Stakeholder-Register.md]`.
-- **Steps:** Define the risk approach and categories, then **call `pm-riskmanagement`** (first
-  run) to identify risks, score them qualitatively (probability × impact), run quantitative
+- **Steps:** Define the risk approach and categories, then **call `pm-riskmanagement`**. It
+  completes the setup on the draft register from initiating (or creates one), to identify risks, score them qualitatively (probability × impact), run quantitative
   analysis where warranted, plan responses (avoid/transfer/mitigate/accept; exploit/share/
   enhance for opportunities), and assign owners. **`pm-riskmanagement` owns the Risk Register —
-  do not write it here.** Seed it from the risks already narrated in the Charter.
+  do not write it here.** Keep the draft entries and their sources.
 - **Outputs:** `02-Planning/Risk-Management-Plan.md`, `02-Planning/Probability-and-Impact-Matrix.md`;
   **`04-Monitoring/Risk-Register.md` via `pm-riskmanagement`** (the register lives in
   `04-Monitoring/` because it is maintained through Monitoring & Controlling, not baselined in
@@ -212,14 +212,14 @@ For every process: **Inputs → Process steps → Outputs.**
 Set up the governance logs the delivery skills will maintain. Call the relevant skills so each log is created and its approach recorded in the PM plan:
 - **Change control** — run `pm-changecontrol` (setup mode): creates `04-Monitoring/Change-Register.md` and writes the `## Change Management` section.
 - **Decisions** — run `pm-decisions` (setup mode): creates `03-Executing/Decision-Log.md` and writes the `## Decision Management` section.
-- **Project glossary** — create it here per the section below.
+- **Project glossary** — extend the one created in initiating, per the section below.
 
 ## Project Glossary
-Create the **Project Glossary** during planning as a **living document**, following PMBOK Manage Project Knowledge / lessons-and-terminology practice.
+Extend the **Project Glossary** that `pm-initiating` created (create it only if it is missing). It is a **living document**, following PMBOK Manage Project Knowledge / lessons-and-terminology practice.
 
 - **Location:** `03-Executing/Project-Glossary.md` — it is consulted and grown throughout delivery, so it lives with the executing artifacts (not the planning baselines).
 - **Purpose:** a canonical lookup of the project's terms, acronyms, proper names, and jargon so summaries, reports, and transcripts resolve garbled or ambiguous terms back to one agreed form. `pm-transcripts` and `pm-statusreport` consult it.
-- **Seed it from:** the Stakeholder Register / team roster (people's full names, nicknames, organizations), company and supplier names, and project-specific acronyms/jargon from the Charter, requirements, and profile.
+- **Add missing terms from:** the Stakeholder Register / team roster (people's full names, nicknames, organizations), company and supplier names, and project-specific acronyms/jargon from the Charter, requirements, and profile.
 - **Record the language standard up front** — state the project's written-language variant (e.g. British English) and the concrete spelling/date rules that apply, plus the exceptions (vendor product/field names reproduced exactly; verbatim quotations left as-is).
 - **Living document — no approvals needed.** Unlike baselines and plans, the glossary needs **no approval or change control to update**. Any session or team member adds or refines a term as it surfaces; keep it growing rather than treating it as a one-time build. Give it its own Document Revisions row per meaningful update.
 - **Removing terms:** during **executing and reporting**, anyone may **request removal of a term that is confusing or misleading** — remove it (or replace it with the clearer canonical form) and note the change in the Document Revisions row. No approval required.
@@ -232,9 +232,9 @@ Create the **Project Glossary** during planning as a **living document**, follow
 **Language standard:** <e.g. British English throughout — documents, plans, registers, reports, call summaries, client comms.>
 **Exceptions:** vendor product/feature/field names reproduced exactly as the vendor spells them; verbatim quotations/transcript excerpts left as spoken.
 
-| Term | Category (Person/Company/Acronym/System/Jargon) | Canonical Form | Known Variants / Misspellings | Notes |
-|------|--------------------------------------------------|----------------|-------------------------------|-------|
-| <BC> | Acronym | Business Central | B.C. | Target ERP system |
+| Term | Category (Person/Company/Acronym/System/Jargon) | Canonical Form | Definition | Known Variants / Misspellings | Notes |
+|------|--------------------------------------------------|----------------|------------|-------------------------------|-------|
+| <BC> | Acronym | Business Central | Microsoft's business management (ERP) system | B.C. | Target ERP system |
 
 ## Open items requiring verification
 - <term / name resting on a single unverified source — flag for confirmation>
@@ -242,7 +242,7 @@ Create the **Project Glossary** during planning as a **living document**, follow
 ## Document Revisions
 | Version | Date | Author | Change |
 |---------|------|--------|--------|
-| 0.1 | <date> | <PM> | Initial glossary seeded during planning |
+| 0.1 | <date> | <PM> | Terms added during planning |
 ```
 
 ---
@@ -260,7 +260,7 @@ Create the **Project Glossary** during planning as a **living document**, follow
 - [ ] Stakeholder, communications, quality, resource, procurement plans saved (each via its own sub-skill)
 - [ ] Requirements artefacts and the **Test Plan** produced via `pm-requirements`
 - [ ] Governance logs set up (change register via `pm-changecontrol`, decision log via `pm-decisions`)
-- [ ] Project Glossary created in `03-Executing/` with language standard (living, no approvals)
+- [ ] Project Glossary in `03-Executing/` extended with planning terms and definitions, with language standard (living, no approvals)
 - [ ] User informed that Executing (`pm-executing`) is next
 
 Each deliverable ends with `Version | Date | Author | Status` and, for plans, an approval line.

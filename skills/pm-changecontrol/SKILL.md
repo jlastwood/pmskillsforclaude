@@ -162,7 +162,7 @@ Location of record for all change requests under Integrated Change Control.
 - **Cost:** <amount>
 - **Quality:** <…>
 - **Resources:** <…>
-- **Risk:** <new or changed risks>
+- **Existing risks:** <effect on registered risks, by R-### ID; do not add risks>
 
 ## Recommendation
 <Accept / Close (Future improvement | Not needed | Rejected)> — <rationale>

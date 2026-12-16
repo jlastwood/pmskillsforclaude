@@ -81,7 +81,7 @@ date, the audience and a link to the recording, summary, deck or document.
 
 An internal team review is not a delivery to users. If a demo is booked but not yet held,
 the delivery is not complete. If there is a transcript, offer to run `pm-transcripts` on it so
-feedback, decisions, changes and risks are captured.
+feedback, decisions, changes are captured and potential issues flagged.
 
 ## Step 4 — Collect test cases and results
 

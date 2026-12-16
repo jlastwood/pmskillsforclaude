@@ -1,6 +1,6 @@
 ---
 name: "pm-initiating"
-description: "Run the Initiating Process Group interactively — develop the Project Charter, identify stakeholders, and profile the project (delivery approach, program context, PMs, resourcing). Optionally mask/redact financial details on request. Produces Markdown deliverables in 01-Initiating. Use when the user says 'initiate a project', 'start the project', 'project charter', 'identify stakeholders', 'profile the project', or is authorizing a new project or phase."
+description: "Run the Initiating Process Group interactively — develop the Project Charter, identify stakeholders, profile the project (delivery approach, program context, PMs, resourcing), and draft the first high-level Risk Register via pm-riskmanagement. Creates the first Project Glossary and adds terms and definitions to it. Optionally mask/redact financial details on request. Produces Markdown deliverables in 01-Initiating, plus the glossary in 03-Executing and a draft Risk Register in 04-Monitoring. Use when the user says 'initiate a project', 'start the project', 'project charter', 'identify stakeholders', 'profile the project', or is authorizing a new project or phase."
 ---
 
 # PM — Initiating Process Group
@@ -11,7 +11,7 @@ Reference: *A Project Manager's Book of Forms, 2nd Ed.* (Snyder / Wiley), Forms 
 
 ## Purpose of the Initiating Process Group
 
-Authorize a project or phase, define its high-level scope and objectives, and identify the stakeholders. There are **2 processes**. These processes give the project manager authority to apply organizational resources and formally establish that the project exists. This skill adds a third, practical step — **profiling the project** (delivery approach, program context, project managers, resourcing, and precedent) — to right-size how the rest of the lifecycle is run.
+Authorize a project or phase, define its high-level scope and objectives, and identify the stakeholders. There are **2 processes**. These processes give the project manager authority to apply organizational resources and formally establish that the project exists. This skill adds a third, practical step — **profiling the project** (delivery approach, program context, project managers, resourcing, and precedent) — to right-size how the rest of the lifecycle is run. A fourth step drafts the first high-level **Risk Register**.
 
 ## Start — call `pm-runcontroller`
 
@@ -24,18 +24,18 @@ without a run-log row scores as "Manual" no matter how good its output is.**
 
 Each numbered Step below is a controller step, reported `▶` at start and `✓`/`⊘` at finish. The **input-sourcing tags** on each input line tell the controller how to source it: `[folder: <path>]` = expected on the shared folder; `[connector]` = pullable from a read connector; `[simulate]` = AI may generate a stand-in if missing; `[required]` = ask before skipping. Default when an input is missing and untagged: ask 30s, then skip.
 
-**The steps the controller drives:** Step 1 Develop Project Charter · Step 2 Identify Stakeholders · Step 3 Analyse & Profile the Project.
+**The steps the controller drives:** Step 1 Develop Project Charter · Step 2 Identify Stakeholders · Step 3 Analyse & Profile the Project · Step 4 Draft the Risk Register.
 
 ## Show your work
 
 Narrate the sequence as you go so the user always knows where they are:
-- Before each process, announce it on its own line, e.g. `▶ Step 1 of 3 — Develop Project Charter`.
+- Before each process, announce it on its own line, e.g. `▶ Step 1 of 4 — Develop Project Charter`.
 - As you work a process, call out the sub-step you are on (e.g. "Now capturing measurable objectives…").
 - After saving a deliverable, state what was produced and where, e.g. `✓ Saved 01-Initiating/Project-Charter.md`, then name the next step.
 
 ## How to run this skill
 
-1. **Call `pm-runcontroller` first, before anything else.** It creates `_process/pm-initiating-run-log.md` pre-seeded with Steps 1–3 as `Pending`, decides the run mode (only-not-done / from-first / from-step N / rerun N), and updates each row as the run proceeds. **Do not start Step 1 until the run-log exists** — an Initiating run with no run-log scores as Manual in `pm-maturityassessment`, however good the Charter is.
+1. **Call `pm-runcontroller` first, before anything else.** It creates `_process/pm-initiating-run-log.md` pre-seeded with Steps 1–4 as `Pending`, decides the run mode (only-not-done / from-first / from-step N / rerun N), and updates each row as the run proceeds. **Do not start Step 1 until the run-log exists** — an Initiating run with no run-log scores as Manual in `pm-maturityassessment`, however good the Charter is.
 2. Confirm the **project name** and check whether `01-Initiating/` already holds any of these deliverables — never overwrite silently; offer to update instead. Also check the project root for the process-group folders (`01-Initiating/`, `02-Planning/`, `03-Executing/`, `04-Monitoring/`, `05-Closing/`, `_process/`) and create any that are missing — never remove, rename, or alter ones that exist.
 3. Confirm the **financial confidentiality setting** for this run (see *Financial confidentiality & redaction* below) — ask once, up front, whether financial details should be masked.
 4. Work through the processes below **in order**, announcing each step as described in *Show your work*. For each, gather inputs conversationally (ask for what you don't already know, one topic at a time), draft the deliverable, then **show it and ask the user to confirm or edit** before saving.
@@ -56,6 +56,47 @@ Some charters are shared with audiences who should not see commercial figures. T
 **Verify.** After redacting, scan every file in `01-Initiating/` for residual figures — currency symbols, thousands-separated numbers, `/day` or per-unit rates, and payment percentages — and confirm only intended non-financial numbers remain. Report the result.
 
 **Retaining a full version (optional).** If the user wants both, save the redacted files as the primary deliverables and offer to keep an unredacted copy (e.g. `Project-Charter-CONFIDENTIAL.md`) for authorised use, or simply note that the underlying contract/SOW holds the figures.
+
+---
+
+## Project Glossary — created here, grown at every step
+
+Initiating creates the **first Project Glossary** at `03-Executing/Project-Glossary.md`. It is a living document that later skills read and add to; it needs no approval or change control to update.
+
+**When.**
+- **Step 1:** as soon as the charter is confirmed, create the glossary and add the terms from the charter and its source documents. Create the `03-Executing/` folder first if it is missing.
+- **Steps 2 and 3:** after each deliverable is confirmed, add its new terms (stakeholders, organizations, delivery-approach and program terms).
+- **Kickoff deck:** fill its Glossary slide from this file, and add to the file any new term the deck introduces.
+- **If the glossary already exists,** add only missing terms. Never overwrite it or change an existing definition without asking.
+
+**What to add.** Acronyms, project-specific jargon, system and product names, companies or parties, and people (first name + last initial).
+
+**Definitions.** Every term gets a one-line, plain-language definition. Take it from the source documents where they give one. If they do not, write the standard meaning; if the project meaning is unclear, mark it *(to confirm)* and list it under open items. Do not put financial figures in the glossary.
+
+**Language standard.** Ask which written-language variant the project uses (e.g. American, British or Canadian English) and record it at the top. If there is no answer, propose one from the source documents and mark it *(to confirm)*.
+
+**Tell the user** which terms were added after each step, so they can correct them.
+
+**Project Glossary template (`.md`):**
+
+```markdown
+# Project Glossary — <Project Name>
+
+**Language standard:** <variant> — <spelling and date rules>
+**Exceptions:** vendor product and field names as the vendor spells them; verbatim quotations left as spoken.
+
+| Term | Category (Person/Company/Acronym/System/Jargon) | Canonical Form | Definition | Known Variants / Misspellings | Notes |
+|------|--------------------------------------------------|----------------|------------|-------------------------------|-------|
+| SOW | Acronym | Statement of Work | The agreed description of the work, deliverables and terms | — | Source document for the charter |
+
+## Open items requiring verification
+- <term or definition to confirm>
+
+## Document Revisions
+| Version | Date | Author | Change |
+|---------|------|--------|--------|
+| 0.1 | <date> | <PM> | Glossary created during initiating |
+```
 
 ---
 
@@ -81,12 +122,14 @@ Some charters are shared with audiences who should not see commercial figures. T
 6. Name the **assigned project manager and their authority level**.
 7. Name the **sponsor(s)** authorizing the charter.
 8. Show the draft; on confirmation, save.
+9. **Create the Project Glossary** and add the first terms and definitions (see *Project Glossary*).
 
 > **Redacted mode:** if financial masking is on for this run (see *Financial confidentiality & redaction*), fill the **Summary Budget** section with `[REDACTED]` values and the standard masking note, and strip currency symbols from any headers whose values are redacted. All other sections are unaffected.
 
 **Outputs**
 - `01-Initiating/Project-Charter.md`
 - `01-Initiating/Project-Kickoff-Deck.md` — a kickoff deck / presentation summarizing the charter for stakeholders. Draft it as a Markdown outline (one `#` heading per slide); offer to render a `.pptx` via the `pptx` or `project-kickoff` skill on request.
+- `03-Executing/Project-Glossary.md` — the first project glossary (created, or extended if it exists).
 
 **Charter section specification (`.md`)** — save `Project-Charter.md` with these headings:
 
@@ -173,7 +216,7 @@ Some charters are shared with audiences who should not see commercial figures. T
 
 # Glossary
 *Speaking the same language*
-- Key acronyms and terms with plain definitions
+- Key acronyms and terms with plain definitions, taken from the Project Glossary
 
 # Appendix — Sources
 *Traceability*
@@ -207,6 +250,7 @@ Stakeholder Register. The steps below are what that pass performs.
 3. Build the **Stakeholder Register** from the above.
 4. Build the **Stakeholder Analysis Matrix**: rate **power** and **interest** (and optionally influence/impact) and place each stakeholder in a power/interest grid; note the desired engagement approach.
 5. **Present both drafts for the user to validate**; on confirmation or edits, save.
+6. **Add new terms** (people, organizations, stakeholder groups, acronyms) to the Project Glossary.
 
 **Outputs**
 - `01-Initiating/Stakeholder-Register.md`
@@ -262,6 +306,7 @@ Stakeholder Register. The steps below are what that pass performs.
 8. **Project header** — capture the fields used atop every report for this project: **Project Name** and **short name / ID** (a short code used in file names and report titles); **planned start and end dates**; **reporting cadence** — Monthly / Bi-weekly / Weekly (default **Monthly** for a large project, **Weekly or Bi-weekly** for a smaller one; ask if project size isn't established); **currency** (ISO code); and the **sponsor documents folder** and **team documents folder** (create each if it doesn't already exist).
 9. **Calendar basis** — record the **client's country** and the **project time zone** in the Project Header. These are the base calendar `pm-scheduleplan` builds the schedule on: **all parties work to the client's holiday schedule**, and individual variances (personal vacation, a different national calendar, part-time patterns) are held per person in `03-Executing/Team-Roster.md`, not here.
 10. **Present the profile for the user to validate**; on confirmation or edits, save.
+11. **Add new terms** from the profile to the Project Glossary and list any still to confirm.
 
 > **Redacted mode:** the profile normally contains no commercial figures. If it references any (e.g. a resourcing cost), mask it per *Financial confidentiality & redaction*. Resource-allocation percentages are not financial and stay as-is.
 
@@ -316,12 +361,42 @@ Stakeholder Register. The steps below are what that pass performs.
 
 ---
 
+## Step 4 — Draft the Risk Register
+
+**Call `pm-riskmanagement` (Initiating draft).** It reviews the project top down and produces
+the first draft of high-level risks, each with its source, for the user to accept or reject.
+This skill does not write risks itself. Then refresh the Charter-based risks on the kickoff
+deck's *Key Risks* slide from the accepted entries, and add new terms to the glossary.
+
+**Output**
+- `04-Monitoring/Risk-Register.md` — first draft
+
+---
+
+## When an issue surfaces
+
+1. **Check the Risk Register** (`04-Monitoring/Risk-Register.md`) for a risk that covers the issue.
+2. **Covered, with an approved response:** show the risk ID, its source, the approved mitigation
+   plan, trigger and owner.
+3. **Covered, but no approved response:** show what is recorded, document the proposed
+   mitigation, and ask who approves it. The issue stays open until it is approved.
+4. **Close on acceptance:** when the user confirms the issue is handled as that accepted risk
+   (the approved plan is being applied, or the risk is accepted as it stands), set the issue to
+   **Closed** in `03-Executing/Issue-Log.md` with the risk ID, who accepted it, the date and the
+   resolution. If it was not yet logged, record it there as closed. Never close without
+   that confirmation.
+5. **Not covered:** document the issue in the Issue Log and keep it open. Do not create or flag
+   a risk; `pm-riskmanagement` considers it in its next review.
+
+---
+
 ## Completion checklist
 
 - [ ] `pm-runcontroller` called **before Step 1**; `_process/pm-initiating-run-log.md` written with a row per step (the evidence `pm-maturityassessment` scores)
 - [ ] Financial confidentiality setting confirmed (full vs. redacted) at the start of the run
 - [ ] Project Charter drafted, reviewed, and saved
 - [ ] Project Kickoff Deck / presentation drafted and saved
+- [ ] Project Glossary created in `03-Executing/` with a language standard, and terms with definitions added at each step
 - [ ] Stakeholder Register saved
 - [ ] Stakeholder Analysis Matrix saved
 - [ ] Project folder structure verified (01-Initiating, 02-Planning, 03-Executing, 04-Monitoring, 05-Closing, _process)
@@ -329,6 +404,7 @@ Stakeholder Register. The steps below are what that pass performs.
 - [ ] Sponsor documents folder and team documents folder created (if not already present)
 - [ ] Sponsor sign-off block present in the charter
 - [ ] If redacted mode was on: all financial figures masked and files re-scanned to confirm no residual amounts, rates, or payment percentages remain
+- [ ] Draft Risk Register produced by `pm-riskmanagement`, every entry with a source
 - [ ] User informed that Planning (`pm-planning`) is next
 
 Each deliverable ends with a revision/sign-off line: `Version | Date | Author | Status`.

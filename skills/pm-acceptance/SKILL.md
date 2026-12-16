@@ -81,7 +81,7 @@ map rather than assuming. Both are prerequisites for acceptance.
 **If either the glossary or the WBS is missing, stop and tell the user they need to
 finish planning first.** Acceptance runs against the deliverables and work packages
 defined in the WBS, under the canonical names fixed by the glossary — without them there
-is nothing authoritative to accept. Point them at pm-planning to produce the glossary and
+is nothing authoritative to accept. Point them at pm-initiating for the glossary and pm-planning for the
 WBS, then come back.
 
 Honour the glossary's **language standard** (spelling variant, date format) and any terms
@@ -365,7 +365,7 @@ else. Then classify what the reason actually is:
 for a deemed-acceptance clause and follow it exactly if one exists. If none exists, never
 infer sign-off. Mark ⏰ Overdue, notify the account manager and PM, escalate to the
 sponsor, and record chase attempts with dates. An unanswered request becomes a schedule
-issue, then a risk, long before it becomes a dispute.
+issue long before it becomes a dispute.
 
 ## Step 12 — Close the deliverable with a note to file
 

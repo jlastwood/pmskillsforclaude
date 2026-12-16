@@ -85,7 +85,7 @@ register is a gap — surface it now rather than discovering it at provisioning.
    - **To be procured** — needs soliciting and awarding (Steps 3–4).
 3. **Work back the lead time for every item** from the date it is needed in the schedule. Order
    them by *latest start*, not by size. Flag anything whose lead time already breaches its need-by
-   date, and **raise it as a risk** via `pm-riskmanagement` — this is the most common way
+   date, and **raise it as a potential issue** — this is the most common way
    mobilisation quietly puts the delivery date at risk before work starts.
 
 **Output:** items split, lead times worked back, late items flagged.
@@ -209,7 +209,7 @@ name what is not ready and what it stops.
 ## Step 8 — Log the run and hand off
 
 - Confirm `pm-runcontroller` closed out `_process/pm-procurement-run-log.md`.
-- **Raise risks** via `pm-riskmanagement` for: any lead time breaching its need-by date, a
+- **Raise potential issues** (not risks) for: any lead time breaching its need-by date, a
   single-source award with no alternative, a named-person dependency, or an unprovisioned item on
   the critical path.
 - **Hand the committed cost to `pm-costreport`** — awarded values are committed cost and belong
@@ -225,7 +225,7 @@ name what is not ready and what it stops.
 - [ ] `pm-runcontroller` called at start; `_process/pm-procurement-run-log.md` written with a row per step
 - [ ] Procurement Plan and its **Item Register** read; Tools & Technology cross-checked for *To procure?* items missing from the register
 - [ ] Gate applied — a make-only project recorded as such and the run stopped, not padded with invented activity
-- [ ] **Lead times worked back from the schedule**; items ordered by latest start; breaches raised as risks
+- [ ] **Lead times worked back from the schedule**; items ordered by latest start; breaches raised as potential issues
 - [ ] Already-contracted items **verified as still covering this scope and these dates**
 - [ ] Evaluation against the **plan's source selection criteria**; single-source awards documented with a reason
 - [ ] Award routed to the **named signing authority** (not assumed to be the PM); decision recorded via `pm-decisions`
@@ -235,7 +235,7 @@ name what is not ready and what it stops.
 - [ ] Agencies and people onboarded via **`pm-onboarding`** with correct tier and **permission group**; Roster not edited directly
 - [ ] Named-person dependencies recorded; start dates checked against the schedule
 - [ ] **Readiness position stated plainly**, naming anything outstanding and what it blocks
-- [ ] Committed cost handed to `pm-costreport`; risks raised; 12.3 handed to `pm-monitoring`
+- [ ] Committed cost handed to `pm-costreport`; potential issues raised; 12.3 handed to `pm-monitoring`
 
 ## Notes on judgement
 

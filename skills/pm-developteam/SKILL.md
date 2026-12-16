@@ -131,13 +131,13 @@ Cover each of these — and take the default from the Communications Plan wherev
 
 1. **Map required skills to the RACI** — for each work package, what capability does it need?
 2. **Compare against the Roster** — who holds each capability, and where is it thin (a capability
-   resting on **one person** is a risk, not just a gap).
+   resting on **one person** is a potential issue, not just a gap).
 3. **Identify gaps** across three kinds: **capability not present**, **capacity too thin**
    (single point of failure), and **product/domain knowledge** the team needs for this project.
 4. **Plan the response** per gap — training, pairing/shadowing, a contracted specialist (route to
    `pm-procurementplanning`), or accept and mitigate.
-5. **Raise the significant ones as risks** via `pm-riskmanagement` — a single-point-of-failure
-   capability on the critical path belongs in the register, not just in a training table.
+5. **Raise the significant ones as potential issues** — note any single-point-of-failure
+   capability on the critical path. Do not raise them as risks.
 6. Record training with an owner and a **date**; training with no date does not happen.
 
 **Output:** the Skills & Training section of `Team-Operating-Agreement.md`.
@@ -173,7 +173,7 @@ appended rather than overwritten, so the trend is visible.
 ## Step 6 — Log the run
 
 - Confirm `pm-runcontroller` closed out `_process/pm-developteam-run-log.md`.
-- Note in the chat summary: the ground rules agreed, any **skill gap raised as a risk**, any
+- Note in the chat summary: the ground rules agreed, any **skill gap raised as a potential issue**, any
   onboarding/offboarding handed off, and the improvement actions raised with their owners.
 - Tell the user when to re-run — at the next phase end for the performance assessment.
 
@@ -187,7 +187,7 @@ appended rather than overwritten, so the trend is visible.
 - [ ] **Team Operating Agreement** saved — working hours and overlap window, channels, ceremonies, decision rights, escalation, Definition of Done, client-tier availability, contracted-resource handling, language, ground rules
 - [ ] Ground rules **consistent with the Communications Management Plan**, not a parallel set
 - [ ] Contracted resources handled per the **Procurement Management Plan**, not directed informally
-- [ ] Skill gaps mapped against the RACI; single-point-of-failure capabilities **raised as risks**; training has owners and dates
+- [ ] Skill gaps mapped against the RACI; single-point-of-failure capabilities **raised as potential issues**; training has owners and dates
 - [ ] **Team Performance Assessment** saved with evidence, appended not overwritten; one action per finding with an owner
 - [ ] Improvement actions logged to `03-Executing/Process-Improvement-Log.md`
 - [ ] Marked **Draft — for team review** if the agreement was drafted without the team
@@ -203,4 +203,4 @@ appended rather than overwritten, so the trend is visible.
 - **Client resources are part-time.** Build the agreement around their real availability, not the
   availability the plan would prefer.
 - **Assess the team, not the person.** Individual performance belongs to line management.
-- **A capability held by one person is a risk.** Put it in the register, not just the training table.
+- **A capability held by one person is a potential issue.** Raise it, not just a training row.

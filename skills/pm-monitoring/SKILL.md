@@ -268,6 +268,23 @@ any new action items and owners, and any overdue task that was mis-scheduled rat
 
 ---
 
+## When an issue surfaces
+
+1. **Check the Risk Register** (`04-Monitoring/Risk-Register.md`) for a risk that covers the issue.
+2. **Covered, with an approved response:** show the risk ID, its source, the approved mitigation
+   plan, trigger and owner.
+3. **Covered, but no approved response:** show what is recorded, document the proposed
+   mitigation, and ask who approves it. The issue stays open until it is approved.
+4. **Close on acceptance:** when the user confirms the issue is handled as that accepted risk
+   (the approved plan is being applied, or the risk is accepted as it stands), set the issue to
+   **Closed** in `03-Executing/Issue-Log.md` with the risk ID, who accepted it, the date and the
+   resolution. If it was not yet logged, record it there as closed. Never close without
+   that confirmation.
+5. **Not covered:** document the issue in the Issue Log and keep it open. Do not create or flag
+   a risk; `pm-riskmanagement` considers it in its next review.
+
+---
+
 # PART B — Control processes
 
 Run these as needed; each produces a Markdown deliverable in `04-Monitoring/`. They share the
@@ -310,8 +327,8 @@ earned-value method defined in A4.
 ## Risk
 ### Monitor Risks — Form 4.4
 - **Inputs:** Risk Register `[folder: 04-Monitoring/Risk-Register.md] [required]`; latest risk report; work performance data.
-- **Steps:** Reassess existing risks; identify new ones; audit response effectiveness. The scheduled weekly reassessment is run by `pm-riskmanagement`; this control step audits the process.
-- **Output:** `Risk-Audit.md` (and register updates).
+- **Steps:** Audit existing risks and response effectiveness; list any potential issues. Do not identify or flag new risks and do not edit the register: `pm-riskmanagement` does that in its top-down review.
+- **Output:** `Risk-Audit.md`, listing any potential issues.
 
 ## Procurement
 ### Control Procurements — Form 4.5
@@ -329,7 +346,7 @@ earned-value method defined in A4.
 - [ ] Earned value computed (CV, SV, CPI, SPI, EAC) from group-level % only
 - [ ] Change requests decided and baselines/register updated (via `pm-changecontrol`)
 - [ ] Completed deliverables formally accepted (Validate Scope, via `pm-acceptance`)
-- [ ] Risk audit performed; register updated
+- [ ] Risk audit performed; potential issues listed; no risks added
 - [ ] Corrective/preventive actions recommended with owners
 
 ## Notes on judgement

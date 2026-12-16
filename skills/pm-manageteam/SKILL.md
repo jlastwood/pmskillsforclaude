@@ -154,7 +154,7 @@ them into one question):
 9. **Import the transcript from a previous call?** Ask whether there's a transcript from a
    recent past call to bring into the project. If yes, **call `pm-transcripts`**, passing the
    call's transcript file — it processes the call into
-   tasks, questions, decisions, changes, and risks, and drafts the meeting-summary
+   tasks, questions, decisions and changes, flags potential issues, and drafts the meeting-summary
    circulation email. Resume this skill's remaining steps once `pm-transcripts` finishes.
 10. **Any resource changes, this period or next period?** Ask directly whether anyone is
     joining or leaving this period or next — a verbal heads-up that wouldn't show up in the

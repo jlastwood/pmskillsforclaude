@@ -160,8 +160,8 @@ Procurement milestones mapped to project stages (Requirements/Design, Execution,
 |----------|--------|------------------|------|-----------|------|
 | | | | | | <path or connector ref> |
 
-## 10. Constraints, Assumptions & Risks
-Budget ceilings, mandated suppliers/frameworks, security/compliance constraints; assumptions (availability, lead times); procurement-specific risks (single-source, FX, worker-status/IR35) — cross-referenced to the Risk Register.
+## 10. Constraints, Assumptions & Potential Issues
+Budget ceilings, mandated suppliers/frameworks, security/compliance constraints; assumptions (availability, lead times); procurement-specific potential issues (single-source, FX, worker-status/IR35) — citing any related registered risk.
 
 ## 11. Procurement Metrics & Close-out
 How performance is measured (on-time, on-budget, quality/SLA) and how procurements are administered and closed (hand-off to `pm-executing` Conduct Procurements, `pm-monitoring` Control Procurements, `pm-closing` Close Procurements).

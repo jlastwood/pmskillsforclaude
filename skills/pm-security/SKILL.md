@@ -179,7 +179,7 @@ Then:
 
 - requirements for the product → add to the PRD and RTM through `pm-requirements`
 - design → `pm-design` (Security Design must trace to each `SEC` ID, including the certifications required of third-party products and services)
-- risks and gaps → `pm-riskmanagement`
+- gaps and concerns → list as potential issues (not risks)
 - verification → `pm-testing` (security test cases)
 - add a short `## Security` summary and link to the Project Management Plan
 - offer `pm-acceptance` once reviewed and at version 1.0

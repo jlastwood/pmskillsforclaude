@@ -148,8 +148,8 @@ exists in the data model.
 - Third-party products, platforms and services in the design: for each, the data it holds or
   accesses, the certification required (from `Security-Requirements.md`), the certification it
   holds, its scope, expiry, evidence and date checked. Verify against the provider's own
-  current information; mark **TBC** if not confirmed. Flag gaps to `pm-riskmanagement` and
-  selection needs to `pm-procurementplanning`
+  current information; mark **TBC** if not confirmed. Raise gaps as potential issues and
+  send selection needs to `pm-procurementplanning`
 
 Never put passwords, keys or tokens in the design. The security design is a draft for a
 qualified person to review; do not describe it as compliant or certified.
@@ -167,12 +167,12 @@ user). Check the five areas agree with each other.
 
 Save the confirmed documents to `02-Planning/Design/`. `Design-Index.md` holds an overview, a
 table of the documents with version and status, the traceability table, design decisions, open
-questions and risks, and approvers.
+questions and potential issues, and approvers.
 
 Then:
 
 - significant design choices → `pm-decisions`
-- design risks → `pm-riskmanagement`
+- design concerns → list as potential issues in `Design-Index.md`
 - add a short `## Design` summary and a link to `Design-Index.md` to the Project Management Plan
 - tell the user the design feeds the WBS, estimates, `pm-resourceplan`, `pm-operations` and `pm-testing`
 - offer `pm-acceptance` for each document once it is reviewed and at version 1.0

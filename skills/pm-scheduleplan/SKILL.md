@@ -140,7 +140,7 @@ re-elicit.
    undeliverable plan.
 
 > **Flag it loudly if the calendar is unconfirmed.** State in the schedule that durations assume
-> an unconfirmed calendar and that dates will move once it is set — and raise it as a risk rather
+> an unconfirmed calendar and that dates will move once it is set — and raise it as a potential issue rather
 > than letting an approved baseline rest on an assumption.
 
 **Output:** calendar section of `Project-Schedule.md`; resource calendars into the MS Project model.
@@ -180,7 +180,7 @@ Build the dependency network in MS Project syntax so it emits directly.
   - **Mandatory** — physically required (cannot migrate data before the target is configured).
   - **Discretionary** — a preferred order, and therefore **the flex in the plan**.
   - **External** — outside the team's control (client sign-off, licence provisioning, a third party).
-    External dependencies deserve a named owner and a date, or they become risks.
+    External dependencies deserve a named owner and a date, or they become issues.
 - **Do not create a dependency to model resource contention** — that is a resource-levelling
   problem, handled in Step 7. Sequencing is about the work, not who is free.
 - Check every activity has a predecessor and a successor except the true start and end. **Dangling
@@ -236,7 +236,7 @@ So 10 person-days with one resource at 50% availability is **20 working days**, 
      planned iteratively.
 5. **Set the schedule contingency explicitly.** Compare the calculated critical path end against the committed
    date and state the **buffer in days**. **If the buffer is zero or negative, say so plainly and
-   raise it as a risk** — do not silently compress activity durations to make the plan fit a
+   raise it as a potential issue** — do not silently compress activity durations to make the plan fit a
    committed date. A plan that meets its date only by having no contingency has not been shortened,
    it has been made brittle.
 6. **Check the gates** — every acceptance-trigger milestone falls at its work package's end and
@@ -275,16 +275,31 @@ will not be measurable.
 - Write the **basis of the schedule** into `Project-Schedule.md`: which calendar and holidays were
   applied, whether they were confirmed or assumed, the availability assumptions per tier, the
   buffer, and anything estimated rather than known.
-- **Raise a risk** for any of: zero/negative buffer, an unconfirmed calendar, a near-critical
-  second path, or a client-availability assumption the Roster does not support. Route via
-  `pm-riskmanagement`.
+- **Raise a potential issue** for any of: zero/negative buffer, an unconfirmed calendar, a near-critical
+  second path, or a client-availability assumption the Roster does not support. Do not raise
+  these as risks.
 - Hand back to `pm-planning` — the schedule feeds **Cost** (`pm-costplan`, which needs the
   time-phased effort for the cost baseline) and the **Test Plan** (`pm-requirements` step 6, which
   needs the demo dates per work package).
 
-**Output:** baselined `Project-Schedule.md`; risks raised; control returned to `pm-planning`.
+**Output:** baselined `Project-Schedule.md`; potential issues raised; control returned to `pm-planning`.
 
 ---
+
+## When an issue surfaces
+
+1. **Check the Risk Register** (`04-Monitoring/Risk-Register.md`) for a risk that covers the issue.
+2. **Covered, with an approved response:** show the risk ID, its source, the approved mitigation
+   plan, trigger and owner.
+3. **Covered, but no approved response:** show what is recorded, document the proposed
+   mitigation, and ask who approves it. The issue stays open until it is approved.
+4. **Close on acceptance:** when the user confirms the issue is handled as that accepted risk
+   (the approved plan is being applied, or the risk is accepted as it stands), set the issue to
+   **Closed** in `03-Executing/Issue-Log.md` with the risk ID, who accepted it, the date and the
+   resolution. If it was not yet logged, record it there as closed. Never close without
+   that confirmation.
+5. **Not covered:** document the issue in the Issue Log and keep it open. Do not create or flag
+   a risk; `pm-riskmanagement` considers it in its next review.
 
 ## Completion checklist
 
@@ -300,10 +315,10 @@ will not be measurable.
 - [ ] **Critical path identified and stated**, with float; near-critical paths (float ≤ 2d) called out
 - [ ] Resources levelled within float where possible; extensions explained
 - [ ] Schedule **shaped to the delivery approach** in the Project Profile
-- [ ] **Schedule contingency stated in days** — and raised as a risk if zero or negative
+- [ ] **Schedule contingency stated in days** — and raised as a potential issue if zero or negative
 - [ ] `pm-msproject` called; model and CSVs emitted and spot-checked
 - [ ] **Schedule baseline set**; basis of schedule and assumptions written down
-- [ ] Risks raised for calendar, buffer, and availability assumptions
+- [ ] Potential issues raised for calendar, buffer, and availability assumptions
 - [ ] Handed back to `pm-planning`; cost and Test Plan dependencies named
 
 ## Notes on judgement

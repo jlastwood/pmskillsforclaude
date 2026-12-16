@@ -15,7 +15,8 @@ effort, and the **`pm-*` registers** for everything else.
   `pm-closing` reads at close-out.
 - `04-Monitoring/status-week{NN}.html` — the circulated report for the period.
 - `03-Executing/Issue-Log.md` — **owned by this skill**. Management action items raised from
-  Amber/Red dimensions (Step 5).
+  Amber/Red dimensions (Step 5). `pm-initiating`, `pm-scheduleplan` and `pm-monitoring` may also
+  record or close issues there, on user confirmation.
 
 **Scheduled by `pm-manageteam`** for the **day before and the day after each planning
 meeting** — the day-before run frames the planning session, the day-after run records what it

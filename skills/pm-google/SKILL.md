@@ -63,7 +63,7 @@ If only one of the two connects, carry on with that one and record the other as 
    | Sign-off or a reply to an acceptance request | `pm-acceptance` |
    | A joiner or leaver | `pm-onboarding` / `pm-offboarding` |
    | A contract, SOW, invoice or proposal | `pm-redact` first |
-   | A new risk | note it for `pm-riskmanagement` |
+   | A concern or possible problem | flag it as a potential issue |
 
 5. Wait for the user to confirm which items to process. The owning skill writes its own
    register; this skill never writes to them.

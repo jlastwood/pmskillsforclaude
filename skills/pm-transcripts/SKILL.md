@@ -1,13 +1,13 @@
 ---
 name: "pm-transcripts"
-description: "Read the transcript of a conversation, presentation or recording (VTT preferred; Google Meet transcript documents and Meetily exports also accepted) and turn it into project records: call summary, actions, questions, decisions (via pm-decisions), changes (via pm-changecontrol) and risks, with a draft summary email in chat for the user to send. Checks pm-operations for the meeting tools (Microsoft Teams, Google Meet, local Meetily) and takes the meeting link from the calendar. Does not record or transcribe audio or video. Use when the user says 'transcript', 'VTT', 'process this meeting', 'summarise this call', 'presentation notes', 'Meetily', 'run pm-transcripts', or when pm-manageteam imports a previous call."
+description: "Read the transcript of a conversation, presentation or recording (VTT preferred; Google Meet transcript documents and Meetily exports also accepted) and turn it into project records: call summary, actions, questions, decisions (via pm-decisions), changes (via pm-changecontrol), with potential issues flagged and a draft summary email in chat for the user to send. Checks pm-operations for the meeting tools (Microsoft Teams, Google Meet, local Meetily) and takes the meeting link from the calendar. Does not record or transcribe audio or video. Use when the user says 'transcript', 'VTT', 'process this meeting', 'summarise this call', 'presentation notes', 'Meetily', 'run pm-transcripts', or when pm-manageteam imports a previous call."
 ---
 
 # PM — Transcripts (pm-transcripts)
 
 Reads a **conversation, presentation or recording** and turns it into structured project
 records: a call-summary document, actions/tasks, questions, and entries routed to the
-**Decision Log**, the **Change Register** and the **Risk Register** — then drafts the
+**Decision Log** and the **Change Register** — then drafts the
 circulation email in the chat.
 
 **This skill does not record or transcribe.** It reads the transcript file produced by the
@@ -20,10 +20,10 @@ is provided.**
 |---|---|---|
 | Call summaries | `03-Executing/Meetings/Client/` (any Client-team attendee) or `03-Executing/Meetings/Internal/` (Core/Internal team only) | this skill |
 | Team Roster | `03-Executing/Team-Roster.md` | `pm-onboarding` |
-| Project Glossary | `03-Executing/Project-Glossary.md` | `pm-planning` |
+| Project Glossary | `03-Executing/Project-Glossary.md` | `pm-initiating` (creates), `pm-planning` (extends) |
 | Decision Log | `03-Executing/Decision-Log.md` | `pm-decisions` (Mode B — call it, don't write directly) |
 | Change Register | `04-Monitoring/Change-Register.md` | `pm-changecontrol` (Mode B — call it, don't write directly) |
-| Risk Register | `04-Monitoring/Risk-Register.md` | this skill appends new risks directly (per `pm-riskmanagement`'s entry template); its weekly run reassesses them |
+| Risk Register | `04-Monitoring/Risk-Register.md` | `pm-riskmanagement` — read only; this skill never adds or edits entries |
 | PRD | `02-Planning/Product-Requirements-Document.md` | `pm-requirements` — cross-reference only |
 | Process Improvement Log | `03-Executing/Process-Improvement-Log.md` | `pm-changecontrol` / this skill appends Process improvement ideas |
 | Team Events Calendar | `03-Executing/Team-Events-Calendar.md` | `pm-manageteam` — mark the occurrence processed here for a recurring meeting |
@@ -48,8 +48,8 @@ Format:
 | 4 | Extract content | … |
 | 5 | Mask sensitive figures | … |
 | 6 | Check for duplicates | … |
-| 7 | Classify items (tasks / questions / decisions / changes / risks) | … |
-| 8 | Route decisions, changes, and risks; update actions/tasks | … |
+| 7 | Classify items (tasks / questions / decisions / changes / potential issues) | … |
+| 8 | Route decisions and changes; flag potential issues; update actions/tasks | … |
 | 9 | Escalation check | … |
 | 10 | Write the call-summary document | … |
 | 11 | Draft the summary email in chat | … |
@@ -80,7 +80,7 @@ The glossary may also record the project's **written language standard**. Write 
 stated language variant.
 
 If the glossary doesn't exist yet, don't block — proceed as normal, but note in your final
-report that no glossary was found (suggest running `pm-planning` to establish one,
+report that no glossary was found (suggest running `pm-initiating` to establish one,
 especially on projects with several external parties or recurring name-transcription
 errors).
 
@@ -154,7 +154,7 @@ commentary needs masking before it reaches anything Client-visible.
   sentiment.
   Rate **Team** and **Client** sentiment separately (Positive / Neutral / Mixed / Negative, or
   Not present), each with the topic behind it; `pm-statusreport` reads these.
-- **Questions and comments, action items, decisions, changes, risks/issues** — see Step 7
+- **Questions and comments, action items, decisions, changes, potential issues** — see Step 7
   for the classification rules.
 - **Proper names and terms** — resolve against the glossary loaded in Step 0 as you go;
   don't defer this to a cleanup pass at the end.
@@ -186,8 +186,8 @@ your own organisation, ask rather than guessing.
 
 **This is the step most likely to prevent a real mistake.** Project content is often
 already captured before this skill runs — someone may have logged tasks or decisions live
-during or right after the meeting. Before creating any new action, decision, change, or
-risk entry, grep for the meeting's date and for keywords from each topic/action item in:
+during or right after the meeting. Before creating any new action, decision or change entry,
+or flagging a potential issue, grep for the meeting's date and for keywords from each topic/action item in:
 
 - `03-Executing/Decision-Log.md`
 - `04-Monitoring/Change-Register.md`
@@ -242,10 +242,10 @@ constraints, it's a **decision**, not a change. A topic still at "investigating 
 client" (not yet a formal ask) is a **question** or follow-up task, not a change — promote
 it only once actually raised as a request.
 
-**Risk** — an unrealized flaw, gap, or exposure (scope, security, requirements, resource,
-schedule, budget, vendor, compliance). Once it has actually occurred, it's an issue, not a
-risk. A concern voiced in passing is a **question/comment** until there is an identifiable
-exposure with a plausible impact.
+**Potential issue** — a concern, gap, blocker or dependency raised in the meeting that could
+affect the project if not dealt with. A concern voiced in passing is a **question/comment**
+until there is a plausible impact. Never classify or word an item as a risk, even if a speaker
+calls it one: risks are identified only by `pm-riskmanagement`, from a top-down review.
 
 **Requirements** — cross-reference an existing `REQ-ID` in the PRD whenever a meeting
 discusses one; don't create a new requirements record here (that's `pm-requirements`'s job
@@ -259,7 +259,7 @@ registry.
 `pm-requirements`/the PRD backlog) or **Process** (an idea for improving how the team
 collaborates — append to `03-Executing/Process-Improvement-Log.md`).
 
-## Step 8 — Route decisions, changes, and risks; update actions/tasks
+## Step 8 — Route decisions and changes; flag potential issues; update actions/tasks
 
 - **Decisions** — for each one, **call `pm-decisions` (Mode B — Record a decision)**,
   passing the topic, options considered, the decision made, rationale, decider, and
@@ -269,11 +269,9 @@ collaborates — append to `03-Executing/Process-Improvement-Log.md`).
   passing the description, reason, requester, and date. `pm-changecontrol` owns
   `04-Monitoring/Change-Register.md`, assigns the follow-up task, and sets the
   decision-due date — don't write to it directly.
-- **Risks** — append a new row directly to `04-Monitoring/Risk-Register.md`, using
-  `pm-riskmanagement`'s entry fields (Risk ID, Description, Likelihood, Impact, Risk Score,
-  Category, Trigger, Status, Mitigation/Change Tasks, Owner, Notes) and an assigned
-  strategy (Mitigate/Change/Accept/Transfer/Avoid). `pm-riskmanagement` doesn't offer a
-  chained "record one risk" mode — its next scheduled run will reassess what you logged.
+- **Potential issues** — flag only. List each in the call summary (Step 10) with what it
+  is, its possible effect and who raised it. Do not create or flag risks, and do not add to
+  the Risk Register or Issue Log.
 - **Actions/tasks** — record each in this meeting's own summary (Step 10's Actions/Tasks
   table). If the assignee has been set up via `pm-collaborate` and has their own `TASKS.md`,
   offer to add the action there too so it shows up in their personal task system. If an
@@ -287,7 +285,7 @@ collaborates — append to `03-Executing/Process-Improvement-Log.md`).
 
 ## Step 9 — Escalation
 
-If high-severity risks or changes are raised, or overall sentiment is low, notify the
+If serious potential issues or high-severity changes are raised, or overall sentiment is low, notify the
 **Internal/Delivery PM** and the **Account Manager** (from the Team Roster / Charter) to
 review the summary — unless both were already on the call, in which case a passive note in
 the summary is enough.
@@ -346,8 +344,8 @@ what was reconfirmed>
 <one row each. Status is Answered, Parked, or Converted → action reference. For Answered,
 record what was actually said. For Parked, say plainly that no clear answer was given.>
 
-## Risks / Issues
-<new Risk Register rows added (with R-### IDs), or "None new">
+## Potential Issues
+<potential issues raised, with possible effect and who raised each; or "None raised">
 
 ## Deferred / Future Items
 <items noted but not actioned yet — Product improvements, WBS/PRD cross-references>
@@ -367,7 +365,7 @@ the owner's personal TASKS.md>
 
 Tell the user what you're about to do (which meeting, what you found, what's new vs.
 already covered) and get their go-ahead before writing files or calling `pm-decisions` /
-`pm-changecontrol` / appending to the Risk Register. Include the parked questions in that
+`pm-changecontrol`. Include the parked questions in that
 summary — they're the items most likely to need the moderator's judgement.
 
 ## Step 11 — Draft the summary email in chat
@@ -395,7 +393,7 @@ Rules for the body:
 - **Cover, in this order:** meeting title and date/time; who attended and who was invited
   but didn't; what was covered; decisions agreed (plain language, with IDs in parentheses);
   questions parked (the moderator needs these visible); next steps with owners and dates; a
-  one-line note on whether any changes or risks were raised; the next session; and finally
+  one-line note on whether any changes or potential issues were raised; the next session; and finally
   a pointer to the full summary file by path.
 - Apply the Step 5 masking and the glossary's language standard here too.
 
@@ -435,15 +433,15 @@ go-ahead. Leaving the draft in chat keeps the send decision entirely with them.
 - [ ] Calendar event matched and meeting link taken from it, if a calendar was provided
 - [ ] Classified Client-facing vs. Internal against the Team Roster
 - [ ] Content extracted: talk-time, topic summary, sentiment, questions/actions/decisions/
-      changes/risks
+      changes/potential issues
 - [ ] Dollar amounts and third-party supplier names masked everywhere they appear
 - [ ] Existing logs/registers checked for duplicates before writing anything new
-- [ ] Decisions routed to `pm-decisions`, changes routed to `pm-changecontrol`, new risks
-      appended to the Risk Register, actions recorded (and offered into the owner's
+- [ ] Decisions routed to `pm-decisions`, changes routed to `pm-changecontrol`, potential
+      issues flagged in the summary (no risks created or flagged), actions recorded (and offered into the owner's
       `TASKS.md` where applicable)
 - [ ] Recurring-meeting occurrence marked Processed in the Team Events Calendar, if
       applicable
-- [ ] Escalation checked (high risk/change or low sentiment → PM + Account Manager)
+- [ ] Escalation checked (serious potential issue, high-severity change or low sentiment → PM + Account Manager)
 - [ ] Call-summary document written to `03-Executing/Meetings/Client/` or `/Internal/`
 - [ ] Circulation email drafted in chat (never sent) per Step 11
 

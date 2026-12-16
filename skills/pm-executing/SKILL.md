@@ -96,7 +96,7 @@ recurring communications on their designed cadence.
 ## Meetings & transcripts
 
 Ensure every meeting is **received and processed promptly**: run **`pm-transcripts`** on
-each transcript to capture tasks, questions, decisions, changes, and risks, and to produce
+each transcript to capture tasks, questions, decisions and changes, to flag potential issues, and to produce
 the summary. Don't let transcripts pile up — an unprocessed meeting is lost information and a
 stalled decision.
 

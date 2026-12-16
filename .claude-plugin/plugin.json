@@ -1,0 +1,23 @@
+{
+  "name": "pm-skills",
+  "version": "0.2.31",
+  "description": "Project management skills for all 5 PMBOK process groups and 49 processes. Each runs interactively with user confirmation and produces portable Markdown. Organised under nine agent personas and four human roles (Product Owner, Process Owner, Architecture & Operations, Team Members); a RACI in the README shows who owns each skill and process.",
+  "author": {
+    "name": "Janet"
+  },
+  "keywords": [
+    "project-management",
+    "pmbok",
+    "pmp",
+    "planning",
+    "execution",
+    "monitoring",
+    "closing",
+    "raci",
+    "agents",
+    "personas",
+    "product-owner",
+    "process-owner",
+    "architecture"
+  ]
+}

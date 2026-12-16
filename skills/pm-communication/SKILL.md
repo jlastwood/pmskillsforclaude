@@ -243,10 +243,10 @@ Written language variant and canonical terms per `03-Executing/Project-Glossary.
 **Meeting & communication protocol** (referenced from plan §7, executed by `pm-transcripts`):
 1. **Book with an agenda.** No meeting without a published agenda that names the decisions/goals it must produce and the required attendees. The agenda is the on-topic anchor.
 2. **Store the full transcript.** Every meeting's verbatim transcript is saved to the **execution meetings folder** — `03-Executing/Meetings/` (client-facing vs. internal sub-folders per the workspace directory map). The document is the durable record behind the live session.
-3. **Take attendance and flag gaps.** Record who joined vs. who was invited; **explicitly flag any required participant who did not attend** — a missing required decision-maker is itself a risk to timely sign-off.
+3. **Take attendance and flag gaps.** Record who joined vs. who was invited; **explicitly flag any required participant who did not attend** — a missing required decision-maker is itself a potential issue for timely sign-off.
 4. **Capture talk-time.** Record speaker talk-time (from the verbatim transcript where available; note when it's an approximate visual estimate).
 5. **Capture sentiment.** Record overall tone and flag any speaker showing negative sentiment; low meeting sentiment is an escalation trigger.
-6. **Keep it on-goal.** Track whether the meeting stayed on its agenda; park off-agenda items to the right log (questions/decisions/changes/risks) rather than chasing them live and drifting.
+6. **Keep it on-goal.** Track whether the meeting stayed on its agenda; park off-agenda items to the right log (questions/decisions/changes, with potential issues flagged) rather than chasing them live and drifting.
 
 **Success metrics & targets:**
 | Metric | Definition | Target | Source |

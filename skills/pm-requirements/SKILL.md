@@ -124,7 +124,7 @@ and whether internal or external.
 ## 7. Processes
 Each business process the solution supports. For each, **note whether the process is unique
 to this client or similar to the product's default process** — a default-fit process is
-low-risk configuration; a unique process is customisation/design effort and a risk flag.
+low-risk configuration; a unique process is customisation/design effort and a potential issue.
 | Process | Actors involved | Unique vs product-default | Notes (fit / gap) |
 |---------|-----------------|---------------------------|-------------------|
 
@@ -166,7 +166,7 @@ low-risk configuration; a unique process is customisation/design effort and a ri
    - **Integration requirements (a separate section).** For each integration with an external system: what system, what information is shared, and the mode — **automatic vs manual**, and **one-way vs two-way** (and which direction).
    - **Brand & tone.** Is there a **brand book / style guide** and **tone-of-voice** guidance to follow? Capture it or note its absence.
    - **Design.** Are **designs** needed — **user interfaces, wireframes, UX and/or UI**? Note which, and who produces/approves them.
-   - **Data migration.** Is this a **system replacement or an upgrade**, and **how will data be transferred** (tooling, mapping, cleansing, cutover)? Note volume/quality risks.
+   - **Data migration.** Is this a **system replacement or an upgrade**, and **how will data be transferred** (tooling, mapping, cleansing, cutover)? Note potential volume/quality issues.
    - **User guide, help & training.** What **user documentation, in-product help, and training** are required, for which audiences?
    - **Go-live & transfer to operations.** How does it go live, and **is the system handed over to a different operations team**? Capture the handover/run-support arrangement.
 6. Show the PRD; on confirmation, save to `02-Planning/Product-Requirements-Document.md`.
@@ -208,7 +208,7 @@ External-system integrations, captured as their own section.
 - Brand book / style guide: <reference or "none">. Tone of voice: <guidance>.
 
 ## Data Migration
-- Replacement or upgrade? <which>. Data to transfer: <sources>. Method: <tooling / mapping / cleansing / cutover>. Risks: <volume / quality>.
+- Replacement or upgrade? <which>. Data to transfer: <sources>. Method: <tooling / mapping / cleansing / cutover>. Potential issues: <volume / quality>.
 
 ## User Guide, Help & Training
 - User documentation: <what> · In-product help: <what> · Training: <audiences & format>.

@@ -213,7 +213,7 @@ owners; next week's plan. Then offer the next hand-off:
 - work ready to hand over → `pm-delivery`
 - quality scoring → `pm-qualityreport`
 - a defect that is really new scope → `pm-changecontrol`
-- a threat to dates → `pm-riskmanagement`
+- a threat to dates → raise as a potential issue
 
 If no weekly reminder exists, offer to set one on the agreed test day.
 
