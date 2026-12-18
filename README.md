@@ -261,3 +261,7 @@ Most results are Markdown (`.md`) files, which open in any text editor and move 
 - **Let each record have one owner.** For example, change the Risk Register through `pm-riskmanagement` and the Decision Log through `pm-decisions`.
 - **Keep the run logs.** The maturity assessment uses them as evidence. Work done outside the skills leaves no row and scores as manual.
 - **Back up before `pm-projectclean`.** There is no undo.
+
+## Licence
+
+[Apache 2.0](LICENSE). You are free to use, change and share these skills, including commercially, as long as you keep the [NOTICE](NOTICE) and credit **Janet Astwood** with a link to https://github.com/jlastwood/pmskillsforclaude.
