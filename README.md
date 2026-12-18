@@ -1,5 +1,7 @@
 # PM Skills for Claude
 
+<a href="https://buymeacoffee.com/thepmmonitor"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+
 PM Skills help you run a project with Claude, from the first idea to close-out. Each skill walks you through one piece of project management: it asks questions, drafts the document or record, and waits for you to confirm.
 
 The set follows the PMBOK 6 structure of 5 process groups, 10 knowledge areas and 49 processes, with an iterative way of delivering.
